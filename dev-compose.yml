@@ -1,0 +1,18 @@
+version: "3"
+services:
+  httpstub:
+    build: .
+    ports:
+      - "443:8443"
+    command: --debug 
+    environment:
+      - "LISTEN_ADDR=0.0.0.0:8443"
+  tests:
+    build: .
+    working_dir: /httpstub
+    entrypoint: go test -v -covermode=count -coverprofile=/tmp/coverage/coverage.out ./...
+    volumes:
+      - "./coverage:/tmp/coverage"
+
+volumes:
+  coverage:
